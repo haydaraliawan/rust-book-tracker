@@ -1,3 +1,67 @@
+/* ---------- theme colors (set by content.js via data-rbt-theme) ---------- */
+:root,
+html[data-rbt-theme="light"] {
+  --rbt-accent: #2e9e5b;
+  --rbt-accent-fg: #fff;
+  --rbt-text: #333;
+  --rbt-sidebar-bg: #fafafa;
+  --rbt-circle: #8a8f98;
+  --rbt-track: rgba(128, 128, 128, 0.3);
+  --rbt-line: rgba(128, 128, 128, 0.35);
+  --rbt-badge-bg: #fff;
+  --rbt-badge-fg: #333;
+  --rbt-badge-border: #8a8f98;
+}
+html[data-rbt-theme="rust"] {
+  --rbt-accent: #e08a3c;
+  --rbt-accent-fg: #2a1a10;
+  --rbt-text: #c8c9db;
+  --rbt-sidebar-bg: #3b2e2a;
+  --rbt-circle: #9d9aa8;
+  --rbt-track: rgba(200, 201, 219, 0.25);
+  --rbt-line: rgba(200, 201, 219, 0.25);
+  --rbt-badge-bg: #f3f3f3;
+  --rbt-badge-fg: #262625;
+  --rbt-badge-border: #8a7f7a;
+}
+html[data-rbt-theme="coal"] {
+  --rbt-accent: #4fd1c5;
+  --rbt-accent-fg: #0f1a1a;
+  --rbt-text: #a1adb8;
+  --rbt-sidebar-bg: #292c2f;
+  --rbt-circle: #7f8a94;
+  --rbt-track: rgba(161, 173, 184, 0.25);
+  --rbt-line: rgba(161, 173, 184, 0.25);
+  --rbt-badge-bg: #292c2f;
+  --rbt-badge-fg: #a1adb8;
+  --rbt-badge-border: #5c6670;
+}
+html[data-rbt-theme="navy"] {
+  --rbt-accent: #7aa2f7;
+  --rbt-accent-fg: #0f1220;
+  --rbt-text: #c8c9db;
+  --rbt-sidebar-bg: #282d3f;
+  --rbt-circle: #8284a0;
+  --rbt-track: rgba(200, 201, 219, 0.25);
+  --rbt-line: rgba(200, 201, 219, 0.25);
+  --rbt-badge-bg: #282d3f;
+  --rbt-badge-fg: #bcbdd0;
+  --rbt-badge-border: #5b6085;
+}
+html[data-rbt-theme="ayu"] {
+  --rbt-accent: #ffb454;
+  --rbt-accent-fg: #1a1200;
+  --rbt-text: #c8c9db;
+  --rbt-sidebar-bg: #14191f;
+  --rbt-circle: #7b8190;
+  --rbt-track: rgba(200, 201, 219, 0.2);
+  --rbt-line: rgba(200, 201, 219, 0.2);
+  --rbt-badge-bg: #14191f;
+  --rbt-badge-fg: #c5c5c5;
+  --rbt-badge-border: #4a5260;
+}
+
+/* ---------- sidebar checkmarks ---------- */
 .rbt-check {
   display: inline-flex;
   align-items: center;
@@ -6,7 +70,7 @@
   width: 14px;
   height: 14px;
   margin-right: 6px;
-  border: 1.5px solid #8a8f98;
+  border: 1.5px solid var(--rbt-circle);
   border-radius: 50%;
   font-size: 10px;
   line-height: 1;
@@ -15,59 +79,62 @@
   flex: none;
 }
 .rbt-check:hover {
-  border-color: #2e9e5b;
+  border-color: var(--rbt-accent);
 }
 a.rbt-read .rbt-check {
-  background: #2e9e5b;
-  border-color: #2e9e5b;
-  color: #fff;
+  background: var(--rbt-accent);
+  border-color: var(--rbt-accent);
+  color: var(--rbt-accent-fg);
 }
 
+/* ---------- progress bar ---------- */
 .rbt-progress {
   position: sticky;
   top: 0;
   z-index: 5;
   padding: 10px 12px 8px;
   margin-bottom: 6px;
-  background: var(--sidebar-bg, inherit);
-  border-bottom: 1px solid rgba(128, 128, 128, 0.35);
+  background: var(--rbt-sidebar-bg);
+  color: var(--rbt-text);
+  border-bottom: 1px solid var(--rbt-line);
   font-size: 0.85em;
 }
 .rbt-progress-track {
   height: 6px;
   margin-top: 6px;
   border-radius: 3px;
-  background: rgba(128, 128, 128, 0.3);
+  background: var(--rbt-track);
   overflow: hidden;
 }
 .rbt-progress-fill {
   height: 100%;
   width: 0;
-  background: #2e9e5b;
+  background: var(--rbt-accent);
   transition: width 0.3s ease;
 }
 
+/* ---------- mark-as-read button ---------- */
 .rbt-badge {
   position: fixed;
   right: 16px;
   bottom: 16px;
   z-index: 99999;
   padding: 8px 14px;
-  border: 1px solid #8a8f98;
+  border: 1px solid var(--rbt-badge-border);
   border-radius: 999px;
-  background: #fff;
-  color: #333;
+  background: var(--rbt-badge-bg);
+  color: var(--rbt-badge-fg);
   font: 13px/1 system-ui, sans-serif;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
 .rbt-badge:hover {
-  border-color: #2e9e5b;
+  border-color: var(--rbt-accent);
 }
 .rbt-badge-read {
-  background: #2e9e5b;
-  border-color: #2e9e5b;
-  color: #fff;
+  background: var(--rbt-accent);
+  border-color: var(--rbt-accent);
+  color: var(--rbt-accent-fg);
 }
 @media print {
   .rbt-badge {
