@@ -1,0 +1,76 @@
+.rbt-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  margin-right: 6px;
+  border: 1.5px solid #8a8f98;
+  border-radius: 50%;
+  font-size: 10px;
+  line-height: 1;
+  vertical-align: -1px;
+  cursor: pointer;
+  flex: none;
+}
+.rbt-check:hover {
+  border-color: #2e9e5b;
+}
+a.rbt-read .rbt-check {
+  background: #2e9e5b;
+  border-color: #2e9e5b;
+  color: #fff;
+}
+
+.rbt-progress {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 10px 12px 8px;
+  margin-bottom: 6px;
+  background: var(--sidebar-bg, inherit);
+  border-bottom: 1px solid rgba(128, 128, 128, 0.35);
+  font-size: 0.85em;
+}
+.rbt-progress-track {
+  height: 6px;
+  margin-top: 6px;
+  border-radius: 3px;
+  background: rgba(128, 128, 128, 0.3);
+  overflow: hidden;
+}
+.rbt-progress-fill {
+  height: 100%;
+  width: 0;
+  background: #2e9e5b;
+  transition: width 0.3s ease;
+}
+
+.rbt-badge {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 99999;
+  padding: 8px 14px;
+  border: 1px solid #8a8f98;
+  border-radius: 999px;
+  background: #fff;
+  color: #333;
+  font: 13px/1 system-ui, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+.rbt-badge:hover {
+  border-color: #2e9e5b;
+}
+.rbt-badge-read {
+  background: #2e9e5b;
+  border-color: #2e9e5b;
+  color: #fff;
+}
+@media print {
+  .rbt-badge {
+    display: none;
+  }
+}
